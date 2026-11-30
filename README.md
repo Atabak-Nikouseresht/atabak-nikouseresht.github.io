@@ -33,7 +33,7 @@ A one-page professional resume is linked from the hero and Contact section. The 
 - `assets/logo-atabak-full.png`: transparent, high-resolution copy of the supplied horizontal mark, optimized from its already-transparent RGBA source.
 - `assets/logo-atabak-full-dark.png`: same geometry and typography with the navy/blue palette lightened for contrast on dark surfaces; `*-small.webp` variants are used in the header.
 - `assets/logo-atabak-mark.png`: transparent square crop of the supplied leaf/tree mark; a contrast variant is used in the footer.
-- `favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `favicon-192x192.png`, `assets/favicon-32.png`, and `apple-touch-icon.png`: derived from the existing official mark with its artwork and fallback configuration preserved; the SVG embeds the raster icon, with no fabricated vector paths.
+- `favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `favicon-192x192.png`, `assets/favicon-32.png`, and `apple-touch-icon.png`: transparent navy tree symbol derived from the owner-approved image, antialiased at each icon size; the SVG embeds the 192px raster icon. Versioned icon URLs refresh browser caches.
 - `assets/social-preview.png`: original social preview, retained for the existing case study.
 - `assets/portrait.webp`: 720×960 optimized professional portrait used in the responsive homepage hero.
 - `assets/social-preview-2026.png`: 1200×630 homepage social preview with updated professional positioning.
