@@ -1388,3 +1388,20 @@ h2 em {
     gap: 0 12px;
   }
 }
+
+/* Portfolio refresh: scoped editorial hero and selected work layout. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 320px); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.hero-copy { min-width: 0; }
+.hero h1 { font-size: clamp(43px, 5.5vw, 76px); letter-spacing: -0.055em; overflow-wrap: normal; }
+.hero-portrait { margin: 0; justify-self: end; width: 100%; max-width: 320px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.hero-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.hero .eyebrow, .hero-links { flex-wrap: wrap; }
+.section-work .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.archive-project { padding: 16px; border: 1px solid var(--line); border-radius: 6px; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero h1 { font-size: clamp(39px, 8.9vw, 58px); }
+  .hero-portrait { justify-self: start; width: min(100%, 250px); }
+  .section-work .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) { .hero h1 { font-size: 37px; } }
