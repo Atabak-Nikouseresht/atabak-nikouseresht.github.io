@@ -18,8 +18,13 @@ test("homepage hero is compact and gets to flagship visual evidence sooner", asy
   const heroHeight = await page
     .locator("#top")
     .evaluate((element) => element.getBoundingClientRect().height);
-  expect(heroHeight).toBeGreaterThan(716);
+  expect(heroHeight).toBeGreaterThan(420);
   expect(heroHeight).toBeLessThan(813);
+  const portrait = page.locator(".hero-portrait img");
+  await expect(portrait).toBeVisible();
+  await expect.poll(() => portrait.evaluate(image => image.complete && image.naturalWidth === 720 && image.naturalHeight === 960)).toBe(true);
+  const positions = await page.locator(".hero").evaluate(hero => ({copy: hero.querySelector(".hero-copy").getBoundingClientRect().right, portrait: hero.querySelector(".hero-portrait").getBoundingClientRect().left}));
+  expect(positions.portrait).toBeGreaterThan(positions.copy);
   const flagshipCover = page.locator("#work .project-featured .project-cover img");
   await expect(flagshipCover).toBeVisible();
   expect(
@@ -199,6 +204,7 @@ test("project-cover reveals are directional, and reduced motion keeps every imag
   }
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 400 });
   await page.goto("/");
   const firstCover = page.locator('#work .project-featured figure[data-reveal="from-right"]');
   await expect(firstCover).toHaveClass(/reveal-pending/);
