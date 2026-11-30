@@ -236,3 +236,20 @@ test("flagship case study starts with problem, result and decision relevance", a
   expect(text).toMatch(/retrospective/i);
   expect(text).not.toMatch(/production performance|proven savings/i);
 });
+
+
+test("portrait remains readable and inside the viewport on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const portrait = page.locator(".hero-portrait img");
+  await expect(portrait).toBeVisible();
+  await expect.poll(() => portrait.evaluate(image => image.complete && image.naturalWidth === 720)).toBe(true);
+  const layout = await page.locator(".hero").evaluate(hero => {
+    const image = hero.querySelector(".hero-portrait").getBoundingClientRect();
+    const copy = hero.querySelector(".hero-copy").getBoundingClientRect();
+    return {top: image.top, bottom: copy.bottom, left: image.left, right: image.right, viewport: innerWidth};
+  });
+  expect(layout.top).toBeGreaterThan(layout.bottom);
+  expect(layout.left).toBeGreaterThanOrEqual(0);
+  expect(layout.right).toBeLessThanOrEqual(layout.viewport);
+});
