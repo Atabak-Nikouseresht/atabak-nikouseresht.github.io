@@ -14,7 +14,7 @@ test('homepage keeps the full review-budget chart on the dedicated case-study pa
 test('secondary project cards use concise Problem, Approach and Outcome summaries', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('#work > .container > .project-grid > article.project-card:not(.project-featured)');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(2);
   for (const card of await cards.all()) {
     const labels = (await card.locator('dt').allTextContents()).map(normalize);
     expect(labels).toEqual(['Problem', 'Approach', 'Outcome']);
@@ -24,7 +24,7 @@ test('secondary project cards use concise Problem, Approach and Outcome summarie
   }
 });
 
-test('secondary project cards remain readable in the desktop grid and tablet stack', async ({ page }) => {
+test('secondary project cards remain readable in the two-column desktop and tablet grid', async ({ page }) => {
   await page.goto('/');
   for (const width of [1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -41,10 +41,10 @@ test('secondary project cards remain readable in the desktop grid and tablet sta
         })),
       })),
     }));
-    expect(layout.cards).toHaveLength(3);
-    expect(layout.columns, `project grid columns at ${width}px`).toBe(width > 1080 ? 3 : 1);
+    expect(layout.cards).toHaveLength(2);
+    expect(layout.columns, `project grid columns at ${width}px`).toBe(2);
     for (const card of layout.cards) {
-      expect(card.width, `card width at ${width}px`).toBeGreaterThan(width > 1080 ? 350 : 900);
+      expect(card.width, `card width at ${width}px`).toBeGreaterThan(350);
       expect(card.scrollWidth, `card overflow at ${width}px`).toBeLessThanOrEqual(card.clientWidth + 1);
       for (const description of card.descriptions) {
         expect(description.width, `fact text width at ${width}px`).toBeGreaterThan(120);
@@ -56,7 +56,8 @@ test('secondary project cards remain readable in the desktop grid and tablet sta
 
 test('Portfolio Theory reproducibility is described as evidence status, not as a tool', async ({ page }) => {
   await page.goto('/');
-  const card = page.locator('#work article.project-card').filter({ has: page.getByRole('heading', { name: 'Portfolio Theory & Asset Allocation' }) });
+  await page.locator('#work details.supporting > summary').click();
+  const card = page.locator('#work article.supporting-card').filter({ has: page.getByRole('heading', { name: 'Portfolio Theory & Asset Allocation' }) });
   await card.locator('details summary').click();
   const text = normalize(await card.locator('details').innerText());
   expect(text).toMatch(/evidence status/i);
