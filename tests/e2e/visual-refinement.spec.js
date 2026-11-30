@@ -253,3 +253,36 @@ test("portrait remains readable and inside the viewport on mobile", async ({ pag
   expect(layout.left).toBeGreaterThanOrEqual(0);
   expect(layout.right).toBeLessThanOrEqual(layout.viewport);
 });
+
+
+test("all favicon variants decode with a genuinely transparent background", async ({ page }) => {
+  await page.goto("/");
+  const icons = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll(async (links) => {
+    return Promise.all(links.map(async (link) => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let clear = 0, navy = 0, white = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] === 0) clear++;
+        if (pixels[i + 3] > 200 && pixels[i] < 30 && pixels[i + 1] < 65 && pixels[i + 2] < 110) navy++;
+        if (pixels[i + 3] > 200 && pixels[i] > 240 && pixels[i + 1] > 240 && pixels[i + 2] > 240) white++;
+      }
+      return { url: link.href, area: canvas.width * canvas.height, clear, navy, white, corner: pixels[3] };
+    }));
+  });
+  expect(icons).toHaveLength(6);
+  for (const icon of icons) {
+    expect(icon.corner, icon.url).toBe(0);
+    expect(icon.clear, icon.url).toBeGreaterThan(icon.area / 2);
+    expect(icon.navy, icon.url).toBeGreaterThan(0);
+    expect(icon.white, icon.url).toBe(0);
+    expect(icon.url).toContain("?v=navy-tree-2");
+  }
+});

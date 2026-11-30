@@ -184,11 +184,11 @@ class PortfolioAcceptanceTests(unittest.TestCase):
 
     def test_favicon_assets_are_sized_and_declared_on_every_page(self) -> None:
         expected_icons = {
-            "/favicon-192x192.png": ("image/png", "192x192"),
-            "/favicon-48x48.png": ("image/png", "48x48"),
-            "/favicon.ico": ("image/x-icon", "any"),
-            "/assets/favicon-32.png": ("image/png", "32x32"),
-            "/favicon.svg": ("image/svg+xml", ""),
+            "/favicon-192x192.png?v=navy-tree-2": ("image/png", "192x192"),
+            "/favicon-48x48.png?v=navy-tree-2": ("image/png", "48x48"),
+            "/favicon.ico?v=navy-tree-2": ("image/x-icon", "any"),
+            "/assets/favicon-32.png?v=navy-tree-2": ("image/png", "32x32"),
+            "/favicon.svg?v=navy-tree-2": ("image/svg+xml", ""),
         }
         for page_name, page in self.pages.items():
             self.assertIsNotNone(page, f"Missing page {page_name}")
@@ -204,7 +204,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
 
             touch_icons = [
                 link for link in page.links
-                if link.get("rel") == "apple-touch-icon" and link.get("href") == "/apple-touch-icon.png"
+                if link.get("rel") == "apple-touch-icon" and link.get("href") == "/apple-touch-icon.png?v=navy-tree-2"
             ]
             self.assertEqual(len(touch_icons), 1, f"{page_name}: missing Apple touch icon")
             self.assertEqual(touch_icons[0].get("sizes"), "180x180")
