@@ -138,7 +138,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
     def test_secondary_project_cards_use_consistent_evidence_fields(self) -> None:
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         cards = re.findall(r'<article class="project-card">(.*?)</article>', source, re.S)
-        self.assertEqual(len(cards), 3)
+        self.assertEqual(len(cards), 2)
         for card in cards:
             for field in ("Problem", "Approach", "Outcome"):
                 self.assertIn(f"<dt>{field}</dt>", card)

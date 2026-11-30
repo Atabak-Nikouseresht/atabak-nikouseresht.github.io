@@ -1,6 +1,6 @@
 # Atabak Nikouseresht — professional portfolio
 
-A zero-build, responsive portfolio for an MSc student in Applied Economics and Markets at the University of Bologna, focused on financial risk and data analytics. The homepage presents selected projects and ongoing research; `/projects/fraud-risk/` contains the evidence-backed IEEE-CIS case study. Built with semantic HTML, CSS and vanilla JavaScript; no production dependencies, backend, tracking scripts or external font requests.
+A zero-build, responsive portfolio for an MSc student in Applied Economics and Markets at the University of Bologna, focused on financial analytics and applied AI. The homepage presents selected projects and ongoing research; `/projects/fraud-risk/` contains the evidence-backed IEEE-CIS case study. Built with semantic HTML, CSS and vanilla JavaScript; no production dependencies, backend, tracking scripts or external font requests.
 
 ## Local preview
 
@@ -34,7 +34,9 @@ A one-page professional resume is linked from the hero and Contact section. The 
 - `assets/logo-atabak-full-dark.png`: same geometry and typography with the navy/blue palette lightened for contrast on dark surfaces; `*-small.webp` variants are used in the header.
 - `assets/logo-atabak-mark.png`: transparent square crop of the supplied leaf/tree mark; a contrast variant is used in the footer.
 - `favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `favicon-192x192.png`, `assets/favicon-32.png`, and `apple-touch-icon.png`: derived from the existing official mark with its artwork and fallback configuration preserved; the SVG embeds the raster icon, with no fabricated vector paths.
-- `assets/social-preview.png`: 1200×630 navy social preview with the official leaf mark replacing the former abstract circle motif.
+- `assets/social-preview.png`: original social preview, retained for the existing case study.
+- `assets/portrait.webp`: 720×960 optimized professional portrait used in the responsive homepage hero.
+- `assets/social-preview-2026.png`: 1200×630 homepage social preview with updated professional positioning.
 - `assets/fraud-detection-streamlit-preview.webp`: visible static screenshot captured from the locally run Streamlit app; it shows form defaults, not a prediction result.
 - `assets/education-highskill-age-distribution.webp`: authentic archival descriptive chart excerpt from the linked public project report; it is not a newly computed result.
 
