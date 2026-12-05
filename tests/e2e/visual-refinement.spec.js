@@ -246,10 +246,12 @@ test("portrait remains readable and inside the viewport on mobile", async ({ pag
   await expect.poll(() => portrait.evaluate(image => image.complete && image.naturalWidth === 720)).toBe(true);
   const layout = await page.locator(".hero").evaluate(hero => {
     const image = hero.querySelector(".hero-portrait").getBoundingClientRect();
-    const copy = hero.querySelector(".hero-copy").getBoundingClientRect();
-    return {top: image.top, bottom: copy.bottom, left: image.left, right: image.right, viewport: innerWidth};
+    const title = hero.querySelector("#hero-title").getBoundingClientRect();
+    const name = hero.querySelector(".hero-name").getBoundingClientRect();
+    return {top: image.top, bottom: image.bottom, titleTop: title.top, nameBottom: name.bottom, left: image.left, right: image.right, viewport: innerWidth};
   });
-  expect(layout.top).toBeGreaterThan(layout.bottom);
+  expect(layout.top).toBeLessThanOrEqual(layout.nameBottom);
+  expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop + 1);
   expect(layout.left).toBeGreaterThanOrEqual(0);
   expect(layout.right).toBeLessThanOrEqual(layout.viewport);
 });

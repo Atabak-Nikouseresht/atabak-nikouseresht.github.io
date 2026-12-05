@@ -27,7 +27,7 @@ A one-page professional resume is linked from the hero and Contact section. The 
 
 - `index.html`: homepage content, research summary, selected project evidence, canonical/SEO metadata, Open Graph/Twitter metadata, Person schema, and favicon links.
 - `projects/fraud-risk/index.html`: detailed IEEE-CIS case study with unique canonical/social metadata, TechArticle schema, accessible result tables and source links.
-- `styles.css`: readable, single-file design tokens, theme palettes, responsive layouts, focus/reduced-motion states, legible project summaries and horizontally accessible case-study tables.
+- `styles.css`: readable, single-file design tokens, theme palettes, responsive layouts with a compact mobile identity and portrait, comfortable touch targets, viewport-contained mobile navigation, focus/reduced-motion states, legible project summaries and horizontally accessible case-study tables.
 - `script.js`: system-aware theme persistence and accessible mobile navigation; the `js` readiness class is applied only after handlers are installed, and section-focus `tabindex` values are removed on blur. Theme initialization stays in the document head so navigation remains usable without the main script.
 - `tests/test_portfolio.py`, `tests/e2e/`, and `.github/workflows/portfolio-validation.yml`: standard-library structural/content checks plus pinned development-only `html-validate` 11.17.0, Playwright 1.64.1 and axe-core 4.14.0. CI runs HTML, JavaScript, browser, responsive, keyboard, theme, table-scroll and axe smoke checks on Chromium with Node 24; no restricted model data are downloaded. The inline chart widths are data-driven, so `.htmlvalidate.json` disables only the validator’s inline-style preference rule.
 - `assets/logo-atabak-full.png`: transparent, high-resolution copy of the supplied horizontal mark, optimized from its already-transparent RGBA source.
@@ -56,3 +56,5 @@ npm run test:e2e
 ```
 
 The browser suite covers both pages at 320, 375, 390, 768, 1024, 1280 and 1440 CSS pixels in light and dark themes. It also exercises JavaScript-disabled and failed-script navigation, keyboard/focus behavior, table scrolling, the CV download, cross-page anchors and axe-core smoke checks. Axe results do not constitute full WCAG certification. CI installs the pinned development lockfile and Chromium; it does not download restricted model data.
+
+The mobile regression suite additionally checks compact hero layout at six widths in both themes, 44px touch targets, and scrollable keyboard-accessible navigation on short landscape viewports.
