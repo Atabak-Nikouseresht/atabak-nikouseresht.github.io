@@ -1405,3 +1405,19 @@ h2 em {
   .section-work .project-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 360px) { .hero h1 { font-size: 37px; } }
+
+/* Financial risk / applied AI positioning: preserve the existing design system. */
+.hero h1 { font-size: clamp(42px, 5.2vw, 72px); line-height: 1.04; }
+.hero h1 em { font-style: normal; }
+.hero .hero-note { margin-bottom: 12px; }
+.hero-portrait { box-shadow: 0 16px 40px rgb(6 19 33 / 14%); }
+.section-work .project-grid { align-items: stretch; }
+.section-work .project-card:not(.project-featured) .project-cover img { aspect-ratio: 2 / 1; }
+.section-work .project-card:not(.project-featured) .project-facts { margin-bottom: 14px; }
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(38px, 8.5vw, 56px); }
+  .hero-intro { font-size: 17px; }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: 34px; }
+}
