@@ -1414,10 +1414,140 @@ h2 em {
 .section-work .project-grid { align-items: stretch; }
 .section-work .project-card:not(.project-featured) .project-cover img { aspect-ratio: 2 / 1; }
 .section-work .project-card:not(.project-featured) .project-facts { margin-bottom: 14px; }
+/* Mobile editorial layout: compact identity, visible actions and readable evidence. */
 @media (max-width: 760px) {
-  .hero h1 { font-size: clamp(38px, 8.5vw, 56px); }
-  .hero-intro { font-size: 17px; }
+  .nav-wrap { gap: 12px; }
+  .js .site-nav {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .js .site-nav a { flex-shrink: 0; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(86px, 24vw, 116px);
+    grid-template-areas:
+      "location portrait"
+      "name portrait"
+      "title title"
+      "intro intro"
+      "note note"
+      "actions actions"
+      "links links";
+    gap: 10px 18px;
+    align-items: center;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .hero:before { opacity: 0.18; }
+  .hero-copy { display: contents; }
+  .hero .eyebrow {
+    grid-area: location;
+    align-self: end;
+    gap: 5px 7px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .hero-name {
+    grid-area: name;
+    align-self: start;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .hero h1 {
+    grid-area: title;
+    margin: 4px 0 0;
+    font-size: clamp(34px, 8.7vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+  .hero-portrait {
+    grid-area: portrait;
+    justify-self: end;
+    width: 100%;
+    max-width: none;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  .hero-portrait img {
+    aspect-ratio: 1;
+    object-position: center 32%;
+  }
+  .hero-intro {
+    grid-area: intro;
+    margin: 3px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .hero .hero-note {
+    grid-area: note;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .hero .hero-actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .hero .button { padding-inline: 8px; gap: 8px; }
+  .hero-links {
+    grid-area: links;
+    gap: 0 18px;
+    margin: 0;
+  }
+  .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .section { padding: 38px 0; }
+  .section-work { padding-top: 28px; }
+  .section-heading { margin-bottom: 18px; }
+  .section h2 { font-size: clamp(30px, 7vw, 42px); margin: 10px 0 12px; }
+  .section-heading > p { font-size: 15px; line-height: 1.6; }
+  .project-card { padding: 16px; }
+  .project-label { font-size: 13px; margin-bottom: 8px; }
+  .project-card h3 { font-size: 22px; }
+  .project-card > p,
+  .project-facts dd,
+  .supporting p,
+  .timeline-item p,
+  .education-card p,
+  .skill-grid p { font-size: 15px; line-height: 1.6; }
+  .project-card > p.project-status,
+  .project-card > p.project-evidence-note { font-size: 13px; }
+  .project-links { gap: 0 14px; }
+  .project-card .text-link,
+  .supporting-card .text-link,
+  .contact-cv {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .methodology > summary,
+  .archive-preview > summary,
+  .supporting > summary {
+    min-height: 44px;
+    padding-block: 12px;
+    line-height: 1.5;
+  }
+  .supporting { padding: 8px 14px; }
+  .supporting-grid { padding-top: 12px; }
+  .case-hero { padding-top: 24px; padding-bottom: 24px; }
+  .case-hero h1 { font-size: clamp(34px, 8vw, 54px); line-height: 1.08; }
+  .case-question { font-size: 20px; }
+  .case-intro { font-size: 16px; line-height: 1.6; }
+  .case-metric-card { padding: 16px; }
 }
-@media (max-width: 360px) {
-  .hero h1 { font-size: 34px; }
+@media (max-width: 420px) {
+  .hero { column-gap: 12px; }
+  .hero h1 { font-size: clamp(32px, 9.7vw, 40px); }
+  .project-facts > div { grid-template-columns: 1fr; gap: 3px; }
+  .project-facts { gap: 12px; }
+  .contact .hero-actions { display: grid; grid-template-columns: 1fr; }
 }
