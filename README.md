@@ -1,6 +1,6 @@
 # Atabak Nikouseresht — professional portfolio
 
-A zero-build, responsive portfolio for an MSc student in Applied Economics and Markets at the University of Bologna, focused on financial analytics and applied AI. The homepage presents selected projects and ongoing research; `/projects/fraud-risk/` contains the evidence-backed IEEE-CIS case study. Built with semantic HTML, CSS and vanilla JavaScript; no production dependencies, backend, tracking scripts or external font requests.
+A zero-build, responsive portfolio for an MSc student in Applied Economics and Markets at the University of Bologna, focused on financial risk, data analytics and applied AI. The homepage prioritizes evidence-backed machine learning and AI information retrieval projects, alongside financial research and ongoing experience; `/projects/fraud-risk/` contains the evidence-backed IEEE-CIS case study. Built with semantic HTML, CSS and vanilla JavaScript; no production dependencies, backend, tracking scripts or external font requests.
 
 ## Local preview
 
