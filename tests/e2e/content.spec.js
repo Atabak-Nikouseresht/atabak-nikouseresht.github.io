@@ -13,7 +13,7 @@ test('homepage keeps the full review-budget chart on the dedicated case-study pa
 
 test('secondary project cards use concise Problem, Approach and Outcome summaries', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('#work > .container > .project-grid > article.project-card:not(.project-featured)');
+  const cards = page.locator('#work > .container > .project-grid > article.project-card:not(.project-featured):not(.project-flagship)');
   await expect(cards).toHaveCount(2);
   for (const card of await cards.all()) {
     const labels = (await card.locator('dt').allTextContents()).map(normalize);
@@ -30,7 +30,7 @@ test('secondary project cards remain readable in the two-column desktop and tabl
     await page.setViewportSize({ width, height: 900 });
     const layout = await page.locator('#work .project-grid').evaluate((grid) => ({
       columns: getComputedStyle(grid).gridTemplateColumns.trim().split(' ').length,
-      cards: [...grid.querySelectorAll(':scope > article.project-card:not(.project-featured)')].map((card) => ({
+      cards: [...grid.querySelectorAll(':scope > article.project-card:not(.project-featured):not(.project-flagship)')].map((card) => ({
         width: card.getBoundingClientRect().width,
         clientWidth: card.clientWidth,
         scrollWidth: card.scrollWidth,
