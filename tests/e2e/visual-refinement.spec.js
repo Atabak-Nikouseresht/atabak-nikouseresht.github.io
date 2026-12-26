@@ -7,6 +7,7 @@ const coverSources = [
   "/assets/project-covers/investment-deflator.webp",
   "/assets/project-covers/education-highskill.webp",
   "/assets/project-covers/hermes-obsidian-retrieval.webp",
+  "/assets/project-covers/gei-2027.webp",
 ];
 
 // The supplied app cover embeds stale/unverified metrics; retain the genuine local UI preview instead.

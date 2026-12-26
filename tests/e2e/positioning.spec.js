@@ -5,7 +5,7 @@ test('homepage positions applied AI alongside financial risk and data analytics 
   await expect(page.locator('#hero-title')).toHaveText(/Financial Risk\s*,?\s*Data Analytics\s*&\s*Applied AI/i);
   await expect(page.locator('.hero-intro')).toContainText(/machine learning/i);
   const projects = page.locator('#work .project-grid > article h3');
-  await expect(projects).toHaveText(['IEEE-CIS Fraud Detection', 'Hermes Obsidian Retrieval', 'Hermes Crypto Lab']);
+  await expect(projects).toHaveText(['Global Economic Intelligence 2027', 'IEEE-CIS Fraud Detection', 'Hermes Obsidian Retrieval', 'Hermes Crypto Lab']);
   await expect(page.locator('#skills + .skill-grid article').first()).toContainText('Applied AI');
   await expect(page.locator('#experience .timeline-item').first()).toContainText('retrieval-augmented generation');
   for (const width of [320, 375, 768, 1024, 1440]) {

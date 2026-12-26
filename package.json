@@ -5,7 +5,7 @@
     "node": "^24.8.0"
   },
   "scripts": {
-    "test:html": "html-validate index.html projects/fraud-risk/index.html",
+    "test:html": "html-validate index.html projects/fraud-risk/index.html projects/global-economic-intelligence/index.html",
     "test:e2e": "playwright test --reporter=line"
   },
   "devDependencies": {

@@ -309,6 +309,29 @@ class PortfolioAcceptanceTests(unittest.TestCase):
                         target, _ = resolve_local_path(page_path, candidate_path)
                         self.assertTrue(target.is_file(), f"{page_name}: missing responsive image {candidate_path}")
 
+    def test_research_project_page_links_resolve_and_stays_unindexed(self) -> None:
+        path = ROOT / "projects/global-economic-intelligence/index.html"
+        page = parse_page(path)
+        self.assertEqual(len(page.ids), len(set(page.ids)))
+        self.assertIn("/projects/global-economic-intelligence/", {a["href"] for a in self.pages["index.html"].anchors})
+        for anchor in page.anchors:
+            href = anchor["href"]
+            if anchor.get("target") == "_blank":
+                self.assertIn("noopener", anchor.get("rel", "").split())
+            if not href.startswith(("https://", "mailto:")):
+                target, fragment = resolve_local_path(path, href)
+                self.assertTrue(target.is_file(), href)
+                if fragment:
+                    self.assertIn(fragment, parse_page(target).ids, href)
+        for image in page.images:
+            self.assertIn("alt", image)
+            if image.get("src", "").startswith("/"):
+                self.assertTrue(resolve_local_path(path, image["src"])[0].is_file(), image["src"])
+        source = path.read_text(encoding="utf-8")
+        self.assertNotIn('content="noindex"', source)
+        self.assertNotIn("Release candidate", source)
+        self.assertIn("/projects/global-economic-intelligence/", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+
     def test_structured_data_is_valid_json_for_each_page(self) -> None:
         expected = {"index.html": "Person", CASE_PATH: "TechArticle"}
         for page_name, page in self.pages.items():

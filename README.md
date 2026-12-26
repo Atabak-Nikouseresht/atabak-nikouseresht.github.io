@@ -23,6 +23,10 @@ GitHub Pages serves this repository from `main` at `https://atabak-nikouseresht.
 
 A one-page professional resume is linked from the hero and Contact section. The site also links to the professional LinkedIn profile and public contact email.
 
+### Global Economic Intelligence 2027
+
+`projects/global-economic-intelligence/` summarises an independent, AI-assisted research project. Figures come from its approved release documents; firms are invented and scenarios hypothetical. Keep the thumbnail's AI-generation disclosure wherever the image appears, and do not claim the repository or the `v1.0.0` release are live before they are. The downloads are the files of the v1.0.0 release.
+
 ## Maintenance
 
 - `index.html`: homepage content, research summary, selected project evidence, canonical/SEO metadata, Open Graph/Twitter metadata, Person schema, and favicon links.
